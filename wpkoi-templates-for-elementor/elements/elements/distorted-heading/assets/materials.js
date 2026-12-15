@@ -1683,7 +1683,8 @@ void mainImage(out vec4 mainImage, in vec2 fragCoord) {
 
                 if (!text) return;
 
-                target.innerHTML = text;
+                // textContent, not innerHTML: the heading text may hold decoded entities such as "<img ...>".
+                target.textContent = text;
 
                 initDistortedHeading($scope);
 

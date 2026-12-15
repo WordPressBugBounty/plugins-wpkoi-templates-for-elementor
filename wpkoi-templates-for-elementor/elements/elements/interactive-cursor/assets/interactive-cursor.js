@@ -1541,12 +1541,18 @@ document.addEventListener('DOMContentLoaded', () => {
 				<div class="
 					wpkoi-mi-icon
 				">
-					<i class="
-						${settings.interactive_cursor_icon.value}
-					"></i>
 				</div>
 			</div>
 		`);
+
+                /*  The icon value is widget data: set it as the class attribute, never parse it as HTML */
+
+                icon.find('.wpkoi-mi-icon').append(
+                    jQuery('<i></i>').attr(
+                        'class',
+                        settings.interactive_cursor_icon.value
+                    )
+                );
             }
 
             if (
